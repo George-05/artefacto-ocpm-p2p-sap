@@ -1,0 +1,37 @@
+# Datos originales de SAP: nunca se versionan
+data/raw/*
+!data/raw/.gitkeep
+
+# Datos derivados (se regeneran con run_all.py)
+data/pseudo/*
+!data/pseudo/.gitkeep
+data/output/*
+!data/output/.gitkeep
+
+# Tabla de equivalencias de seudonimización (debe vivir fuera del repo; por si acaso)
+*equivalencias*
+*mapping*
+
+# Material heredado de la versión anterior (log XES modificado; no es insumo del artefacto)
+legacy/
+*.xes
+mapa_ids_casos.csv
+casos_corregidos_C.csv
+build_final.js
+verify_final.js
+lib.js
+DIAGNOSTICO_*.md
+CAMBIOS_aplicados.md
+VERIFICACION_final.txt
+
+# Entorno
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+~$*
+
+# Dataset SINTÉTICO didáctico y sus salidas (se regeneran con src/sintetico/generar.py; DEC-12)
+data/sintetico_didactico/
+data/pseudo_didactico/
+data/output_didactico/

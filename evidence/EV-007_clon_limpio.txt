@@ -1,0 +1,41 @@
+EV-007 — CP-16: ejecución desde un clon limpio (RF-09)
+Fecha: 2026-10-25 12:44 · Commit: 070d1ac · Ejecutor: verificación automática
+Pasos: git clone → python -m venv .venv → pip install -r requirements.txt → python run_all.py
+Código de salida: 0
+
+--- salida de run_all.py ---
+
+=== Paso 0 - Inventario de data/raw ===
+# Inventario del dataset (Paso 0) — EV-001
+
+- Fecha de generación: 2026-10-25
+- Generado por: `src/quality/inventario.py` (solo estructura y conteos; no se imprimen filas)
+- Carpeta inspeccionada: `data/raw/`
+- Archivos de datos encontrados: **0**
+
+## 1. Tablas presentes frente a las 10 tablas del alcance
+
+| Tabla | Objeto P2P | Presente | Filas | Archivo(s) |
+|---|---|---|---|---|
+| EBAN | Solicitud de pedido | **No** | - | - |
+| EKKO | Orden de compra (cabecera) | **No** | - | - |
+| EKPO | Posición de orden de compra | **No** | - | - |
+| EKBE | Historial de pedido (EM / factura) | **No** | - | - |
+| RBKP | Factura de proveedor (cabecera) | **No** | - | - |
+| RSEG | Factura de proveedor (posición) | **No** | - | - |
+| BKPF | Documento contable (cabecera) | **No** | - | - |
+| BSEG | Documento contable (posición) / pago | **No** | - | - |
+| CDHDR | Cabecera de documento de modificación | **No** | - | - |
+| CDPOS | Posición de documento de modificación | **No** | - | - |
+
+
+Inventario escrito en docs\inventario.md y evidence\EV-001_inventario.md
+
+=== Pasos 3 y 4 - Seudonimización, O1, O2, calidad, indicadores, estadística y ficha ===
+Sin datos reales completos en data/raw/ (faltan 10 de 10 tablas: EBAN, EKKO, EKPO, EKBE, RBKP, RSEG, BKPF, BSEG, CDHDR, CDPOS). Se omite el pipeline; no se generan resultados.
+
+=== Pruebas ===
+.................................................................        [100%]
+65 passed in 4.67s
+
+Pipeline completo.

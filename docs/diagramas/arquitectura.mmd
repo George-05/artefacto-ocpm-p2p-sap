@@ -1,0 +1,54 @@
+%% Diagrama de arquitectura del artefacto (fuente editable).
+%% Regenerar la imagen: npx -y @mermaid-js/mermaid-cli@11.4.2 -i docs/diagramas/arquitectura.mmd -o evidence/EV-003_arquitectura.png -b white -s 2
+flowchart TB
+    subgraph SAP["SAP S/4HANA · 3 sociedades · 2025"]
+        T1["EBAN · EKKO · EKPO<br/>EKBE · RBKP · RSEG<br/>BKPF · BSEG<br/>CDHDR · CDPOS"]
+    end
+
+    SQL["Extracción<br/>src/extract/extraccion_p2p.sql<br/>(script replicable)"]
+    CC["Conteos de control<br/>docs/conteos_control.md"]
+    RAW[("data/raw/<br/>exportaciones CSV<br/>(fuera de git)")]
+    INV["Inventario<br/>src/quality/inventario.py<br/>EV-001"]
+
+    PSE["Seudonimización y<br/>minimización<br/>src/pseudo/"]
+    EQ[("Tabla de<br/>equivalencias<br/>(fuera del repo)")]
+    PS[("data/pseudo/")]
+    QC["Controles de calidad<br/>src/quality/<br/>docs/exclusiones.md"]
+
+    O1["O1 · registro centrado<br/>en objetos (OCEL)<br/>src/ocel/"]
+    O2["O2 · registro aplanado<br/>caso = EBELN<br/>src/flatten/"]
+
+    OCPM["OC-PM<br/>OC-DFG (paso manual)"]
+    MET["Indicadores I1–I13<br/>src/metrics/"]
+    EST["Pruebas estadísticas HE2<br/>src/stats/"]
+    FICHA["Ficha de indicadores<br/>Excel"]
+    VER["Verificación<br/>tests/ CP-xx · evidence/"]
+
+    T1 --> SQL --> RAW
+    T1 -. conteos .-> CC
+    RAW --> INV
+    RAW --> PSE --> PS
+    PSE -. seudónimos .-> EQ
+    PS --> QC
+    QC --> O1
+    QC --> O2
+    O1 -- ".jsonocel" --> OCPM
+    O2 --> OCPM
+    O1 --> MET
+    O2 --> MET
+    MET --> EST
+    MET --> FICHA
+    EST --> FICHA
+    CC -. validación cruzada .-> VER
+    O1 -.-> VER
+    O2 -.-> VER
+
+    classDef ext fill:#eef2f7,stroke:#5b6b82,color:#1d2733
+    classDef dato fill:#fff7e6,stroke:#b7791f,color:#1d2733
+    classDef comp fill:#e8f5ee,stroke:#2f855a,color:#1d2733
+    classDef sal fill:#ebf4ff,stroke:#2b6cb0,color:#1d2733
+    class T1,OCPM,CC ext
+    class RAW,PS,EQ dato
+    class SQL,INV,PSE,QC,O1,O2,MET,EST,VER comp
+    class FICHA sal
+    style SAP fill:#f7f9fc,stroke:#5b6b82,color:#1d2733

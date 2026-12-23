@@ -1,0 +1,10 @@
+EV-002 — Ejecución de CP-01 (script SQL replicable, RF-08)
+Fecha: 2026-10-25 12:13  ·  Versión: pre-v1.0  ·  Ejecutor: pipeline automático (pytest)
+
+tests/test_CP01_script_sql.py::test_encabezado_declara_script_replicable PASSED [ 16%]
+tests/test_CP01_script_sql.py::test_extrae_las_10_tablas_una_por_consulta PASSED [ 33%]
+tests/test_CP01_script_sql.py::test_cada_consulta_filtra_por_las_tres_sociedades_o_por_su_documento PASSED [ 50%]
+tests/test_CP01_script_sql.py::test_cada_consulta_filtra_el_periodo_2025 PASSED [ 66%]
+tests/test_CP01_script_sql.py::test_no_extrae_campos_innecesarios_ni_personales_libres PASSED [ 83%]
+tests/test_CP01_script_sql.py::test_no_contiene_credenciales PASSED      [100%]
+============================== 6 passed in 0.03s ==============================
